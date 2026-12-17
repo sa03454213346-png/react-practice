@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./jsx-runtime-MGt7J2EC.js";var r=t(),i=e(),a=n();function o(){function e(){return`welcome`}return(0,a.jsxs)(`h1`,{children:[`this is my first react app `,e()]})}(0,i.createRoot)(document.getElementById(`root`)).render((0,a.jsx)(r.StrictMode,{children:(0,a.jsx)(o,{})}));
