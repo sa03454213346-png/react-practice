@@ -1,5 +1,6 @@
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -9,12 +10,13 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 export default defineConfig(({ command }) => ({
   // Local dev stays at "/", production build (GitHub Pages) uses the repo subpath
   base: command === 'build' ? '/react-practice/' : '/',
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
         counter: resolve(__dirname, '02-counter/index.html'),
+        props: resolve(__dirname, '03-props/index.html'),
       },
     },
   },
