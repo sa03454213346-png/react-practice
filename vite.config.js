@@ -18,6 +18,7 @@ export default defineConfig(({ command }) => ({
         counter: resolve(__dirname, '02-counter/index.html'),
         props: resolve(__dirname, '03-props/index.html'),
         bgchanger: resolve(__dirname, '04-bgchanger/index.html'),
+        passwordgenerator: resolve(__dirname, '05-passwordgenerator/index.html'),
       },
     },
   },
