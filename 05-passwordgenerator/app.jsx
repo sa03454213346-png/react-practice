@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react"
 
 function App() {
-  // Layer 1: yahan state + passwordGenerator function likho (functionality step)
+  
   const [length, setLength] = useState(8)
   const [numberAllowed, setNumberAllowed] = useState(false)
   const [charAllowed, setCharAllowed] = useState(false)

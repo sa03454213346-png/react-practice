@@ -19,6 +19,7 @@ export default defineConfig(({ command }) => ({
         props: resolve(__dirname, '03-props/index.html'),
         bgchanger: resolve(__dirname, '04-bgchanger/index.html'),
         passwordgenerator: resolve(__dirname, '05-passwordgenerator/index.html'),
+        currencyconverter: resolve(__dirname, '06-currency-converter/index.html'),
       },
     },
   },
