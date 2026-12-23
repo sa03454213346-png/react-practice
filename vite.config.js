@@ -20,6 +20,7 @@ export default defineConfig(({ command }) => ({
         bgchanger: resolve(__dirname, '04-bgchanger/index.html'),
         passwordgenerator: resolve(__dirname, '05-passwordgenerator/index.html'),
         currencyconverter: resolve(__dirname, '06-currency-converter/index.html'),
+        reactrouter: resolve(__dirname, '07-react-router/index.html'),
       },
     },
   },
