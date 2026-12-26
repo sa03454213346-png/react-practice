@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Tailwind v4: make dark: respond to a `.dark` class on an ancestor (e.g. <html class="dark">) */
+@custom-variant dark (&:where(.dark, .dark *));

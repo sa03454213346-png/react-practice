@@ -22,6 +22,7 @@ export default defineConfig(({ command }) => ({
         currencyconverter: resolve(__dirname, '06-currency-converter/index.html'),
         reactrouter: resolve(__dirname, '07-react-router/index.html'),
         context: resolve(__dirname, '08-context/index.html'),
+        themechanger: resolve(__dirname, '09-theme-changer/index.html'),
       },
     },
   },
