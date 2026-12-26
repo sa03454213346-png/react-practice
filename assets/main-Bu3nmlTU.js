@@ -1,1 +1,0 @@
-import{n as e,r as t,t as n}from"./jsx-runtime-MGt7J2EC.js";var r=t(),i=e(),a=n();function o(){return(0,a.jsx)(`h1`,{className:`text-3xl font-bold text-indigo-600`,children:`Hello`})}(0,i.createRoot)(document.getElementById(`root`)).render((0,a.jsx)(r.StrictMode,{children:(0,a.jsx)(o,{})}));

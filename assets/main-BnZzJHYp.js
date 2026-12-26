@@ -1,0 +1,1 @@
+import{a as e,i as t,n,t as r}from"./jsx-runtime-BInD-TfP.js";var i=e(t(),1),a=n(),o=r();function s(){return(0,o.jsx)(`h1`,{className:`text-3xl font-bold text-indigo-600`,children:`Hello`})}(0,a.createRoot)(document.getElementById(`root`)).render((0,o.jsx)(i.StrictMode,{children:(0,o.jsx)(s,{})}));
