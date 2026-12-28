@@ -23,6 +23,8 @@ export default defineConfig(({ command }) => ({
         reactrouter: resolve(__dirname, '07-react-router/index.html'),
         context: resolve(__dirname, '08-context/index.html'),
         themechanger: resolve(__dirname, '09-theme-changer/index.html'),
+        todocontext: resolve(__dirname, '10-todo-context/index.html'),
+        crudpractice: resolve(__dirname, 'crud-practice/index.html'),
       },
     },
   },
