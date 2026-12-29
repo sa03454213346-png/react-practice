@@ -25,6 +25,7 @@ export default defineConfig(({ command }) => ({
         themechanger: resolve(__dirname, '09-theme-changer/index.html'),
         todocontext: resolve(__dirname, '10-todo-context/index.html'),
         crudpractice: resolve(__dirname, 'crud-practice/index.html'),
+        revisionpractice: resolve(__dirname, 'revision-practice/index.html'),
       },
     },
   },
