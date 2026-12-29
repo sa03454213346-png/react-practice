@@ -1,50 +1,38 @@
-// ============================================================
-//   REACT REVISION  —  Active Recall   (Challenge 5 / 10)
-//   Custom Hook + fetch   (Currency Converter)
-// ============================================================
-//
-//   UI + styling Claude ne ready kar di. TERA kaam = LOGIC.
-//
-//   A) CUSTOM HOOK:  useCurrencyInfo(currency)   [App ke UPAR, isi file me]
-//      - useState se "data" rakho (shuru me {})
-//      - useEffect me URL fetch karo → .json() → rates store karo
-//        deps: [currency]
-//      - rates RETURN karo
-//
-//      API URL:
-//      https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${currency}.json
-//
-//      Response shape:  { date, usd: { pkr: 278, eur: 0.9, ... } }
-//      → yaani  res[currency]  = rates object (keys = currency codes)
-//
-//   B) APP LOGIC:
-//      - state:  amount(0), from("usd"), to("pkr"), convertedAmount(0)
-//      - const currencyInfo = useCurrencyInfo(from)
-//      - const options = Object.keys(currencyInfo)
-//      - convert():  amount ko currencyInfo[to] se multiply → setConvertedAmount
-//      - swap():     from<->to  aur  amount<->convertedAmount
-//
-//   UI in EXACT naamon ko use karti — wahi naam rakhna:
-//     amount, setAmount, from, setFrom, to, setTo,
-//     convertedAmount, options, convert, swap
-//
-//   NOTE: logic likhne tak page error / khaali dropdowns dikhega. Normal.
-// ============================================================
-
 import { useState, useEffect } from "react"
 
-// ─────────────── TERA CUSTOM HOOK YAHAN ───────────────
-// function useCurrencyInfo(currency) { ... }
+// ─────────────── Custom Hook ───────────────
+function useCurrencyInfo(currency) {
+  const [data, setData] = useState({})
 
+  useEffect(() => {
+    fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${currency}.json`)
+      .then((res) => res.json())
+      .then((res) => setData(res[currency]))
+  }, [currency])
 
+  return data
+}
 
 function App() {
-  // ─────────────── TERI APP LOGIC YAHAN ───────────────
+  // ─────────────── App Logic ───────────────
+  const [amount, setAmount] = useState(0)
+  const [from, setFrom] = useState("usd")
+  const [to, setTo] = useState("pkr")
+  const [convertedAmount, setConvertedAmount] = useState(0)
 
+  const currencyInfo = useCurrencyInfo(from)
+  const options = Object.keys(currencyInfo)
 
+  const convert = () => {
+    setConvertedAmount((amount * currencyInfo[to]).toFixed(2))
+  }
 
-
-  // ──────────────────────────────────────────────────────
+  const swap = () => {
+    setFrom(to)
+    setTo(from)
+    setAmount(convertedAmount)
+    setConvertedAmount(amount)
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
